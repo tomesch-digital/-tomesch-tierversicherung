@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tierversicherungki.de/sitemap.xml
