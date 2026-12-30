@@ -1,0 +1,211 @@
+
+
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TierversicherungKI.de – Tierarztkosten & Tarif-Rechner für Hund & Katze</title>
+    <meta name="description" content="Berechnen Sie in 30 Sekunden realistische OP- & Tierarztkosten für Hund oder Katze und vergleichen Sie passende Tarife. 100 % anonym im Browser.">
+    <style>
+        :root {
+            --primary: #064e3b; --accent: #059669; --accent-hover: #047857;
+            --warm: #f59e0b; --bg: #f0fdf4; --card: #ffffff;
+            --border: #d1fae5; --text: #1e293b; --muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: #f8fafc; color: var(--text); line-height: 1.6; }
+        header { background: var(--card); border-bottom: 1px solid #e2e8f0; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .logo { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+        .logo span { color: var(--accent); }
+        .domain-sale { font-size: 0.85rem; background: #ecfdf5; color: var(--accent); padding: 0.4rem 0.85rem; border-radius: 999px; font-weight: 600; border: 1px solid #a7f3d0; cursor: pointer; }
+        .container { max-width: 980px; margin: 2rem auto; padding: 0 1.5rem; }
+        .hero { text-align: center; margin-bottom: 2rem; }
+        .hero h1 { font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem; }
+        .hero p { color: var(--muted); font-size: 1.05rem; max-width: 680px; margin: 0 auto 1rem; }
+        .privacy-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: #dcfce7; color: #166534; padding: 0.4rem 1rem; border-radius: 999px; font-size: 0.88rem; font-weight: 600; }
+        .card { background: var(--card); border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.75rem; margin-bottom: 2rem; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
+        label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; color: var(--primary); }
+        select { width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 1rem; background: #fff; }
+        .btn { display: inline-block; background: var(--accent); color: #fff; padding: 0.8rem 1.6rem; border-radius: 8px; font-weight: 700; border: none; cursor: pointer; text-decoration: none; font-size: 1rem; text-align: center; }
+        .btn:hover { background: var(--accent-hover); }
+        .btn-full { width: 100%; }
+        #result-section { display: none; }
+        .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+        @media (max-width: 760px) { .res-grid { grid-template-columns: 1fr; } }
+        .cost-box { background: #fef3c7; border: 1px solid #fde68a; border-radius: 12px; padding: 1.5rem; }
+        .cost-box h3 { color: #92400e; font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .big-price { font-size: 2rem; font-weight: 800; color: #b45309; margin: 0.5rem 0; }
+        .risk-list { list-style: none; margin-top: 0.8rem; font-size: 0.92rem; }
+        .risk-list li { padding: 0.35rem 0; border-bottom: 1px dashed #fcd34d; display: flex; justify-content: space-between; }
+        .tariff-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 1.5rem; }
+        .tariff-box h3 { color: var(--primary); font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .big-rate { font-size: 2rem; font-weight: 800; color: var(--accent); margin: 0.5rem 0; }
+        .affiliate-box { background: #064e3b; color: #fff; border-radius: 14px; padding: 2rem; margin-bottom: 2rem; }
+        .affiliate-box p { color: #d1fae5; font-size: 0.95rem; margin: 0.5rem 0 1.25rem; }
+        .aff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        @media (max-width: 650px) { .aff-grid { grid-template-columns: 1fr; } }
+        .aff-card { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 1.25rem; }
+        .aff-card h4 { margin-bottom: 0.4rem; font-size: 1.05rem; }
+        .aff-card p { font-size: 0.88rem; margin-bottom: 1rem; }
+        .aff-note { font-size: 0.78rem; color: #a7f3d0; margin-top: 1rem; }
+        footer { text-align: center; padding: 2rem 1rem; border-top: 1px solid #e2e8f0; color: var(--muted); font-size: 0.85rem; }
+        footer a { color: var(--muted); margin: 0 0.75rem; cursor: pointer; text-decoration: underline; }
+        .disclaimer { max-width: 750px; margin: 0.75rem auto 0; font-size: 0.8rem; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 50; align-items: center; justify-content: center; padding: 1rem; }
+        .modal-content { background: #fff; max-width: 650px; width: 100%; max-height: 85vh; overflow-y: auto; border-radius: 12px; padding: 2rem; position: relative; }
+        .close-modal { position: absolute; top: 1rem; right: 1.25rem; font-size: 1.5rem; cursor: pointer; border: none; background: none; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">🐾 Tierversicherung<span>KI</span>.de</div>
+    <a class="domain-sale" onclick="openModal('modal-sale')">Projekt / Domain anfragen</a>
+</header>
+
+<div class="container">
+    <div class="hero">
+        <h1>Tierarztkosten & Tarif-Rechner (Hund & Katze)</h1>
+        <p>Prüfen Sie in 30 Sekunden, welche OP- und Behandlungskosten nach aktueller Tierarzt-Gebührenordnung (GOT) drohen und welcher Schutz sinnvoll ist.</p>
+        <div class="privacy-badge">🔒 100 % Anonym im Browser – Keine Eingabe von Name oder E-Mail nötig</div>
+    </div>
+
+    <div class="card">
+        <div class="form-grid">
+            <div>
+                <label for="petType">1. Tierart wählen</label>
+                <select id="petType" onchange="updateSizes()">
+                    <option value="dog">🐶 Hund</option>
+                    <option value="cat">🐱 Katze (Freigänger / Wohnung)</option>
+                </select>
+            </div>
+            <div>
+                <label for="petSize">2. Größe / Haltung</label>
+                <select id="petSize">
+                    <option value="small">Kleiner Hund (bis 15 kg)</option>
+                    <option value="medium" selected>Mittelgroßer Hund (15–30 kg)</option>
+                    <option value="large">Großer Hund (über 30 kg)</option>
+                </select>
+            </div>
+            <div>
+                <label for="petAge">3. Aktuelles Alter</label>
+                <select id="petAge">
+                    <option value="young">Welpe / Kitten (unter 1 Jahr)</option>
+                    <option value="adult" selected>Erwachsen (1 bis 5 Jahre)</option>
+                    <option value="senior">Älter (6 bis 8 Jahre)</option>
+                </select>
+            </div>
+        </div>
+        <button class="btn btn-full" onclick="calculateTariff()">Jetzt Kostenrisiko & Richtpreis berechnen →</button>
+    </div>
+
+    <div id="result-section">
+        <div class="res-grid">
+            <div class="cost-box">
+                <h3>⚠️ Mögliche Tierarztkosten (ohne Schutz)</h3>
+                <div class="big-price" id="op-cost">1.800 € – 3.500 €</div>
+                <p style="font-size:0.9rem;color:#78350f;">Typische Eingriffe inkl. Narkose, Klinikaufenthalt & Nachsorge (2- bis 3-facher GOT-Satz):</p>
+                <ul class="risk-list" id="risk-list"></ul>
+            </div>
+
+            <div class="tariff-box">
+                <h3>🛡️ Geschätzter Monatsbeitrag</h3>
+                <div class="big-rate" id="monthly-rate">ab 14,90 € / Monat</div>
+                <p style="font-size:0.92rem;color:#065f46;margin-bottom:0.8rem;" id="tariff-tip"></p>
+                <ul style="font-size:0.88rem;color:#064e3b;padding-left:1.2rem;">
+                    <li>Bis zu 100 % Kostenerstattung bei OPs</li>
+                    <li>Freie Tierarzt- & Klinikwahl</li>
+                    <li>Inklusive Notdienst- & Wochenendzuschlägen</li>
+                </ul>
+            </div>
+        </div>
+        <div class="affiliate-box">
+            <h3>Jetzt passende Tarife anonym vergleichen & Beitrag sichern</h3>
+            <p>Je jünger Ihr Tier bei Abschluss ist, desto günstiger bleibt der Beitrag dauerhaft und desto weniger Vorerkrankungen werden ausgeschlossen:</p>
+            <div class="aff-grid">
+                <div class="aff-card">
+                    <h4>Getsafe Tierkranken- & OP-Schutz*</h4>
+                    <p>Digitaler Tarif ohne Papierkram, schnelle Erstattung per App und monatlich kündbar.</p>
+                    <a href="[HIER_DEIN_GETSAFE_LINK]" target="_blank" rel="nofollow sponsored" class="btn" style="background:#10b981;">Tarif berechnen →</a>
+                </div>
+                <div class="aff-card">
+                    <h4>CHECK24 Tierversicherungs-Vergleich*</h4>
+                    <p>Über 150 Tarife (HanseMerkur, Agila, Barmenia, Allianz) direkt miteinander vergleichen.</p>
+                    <a href="[HIER_DEIN_CHECK24_LINK]" target="_blank" rel="nofollow sponsored" class="btn" style="background:#10b981;">Kostenlos vergleichen →</a>
+                </div>
+            </div>
+            <div class="aff-note">*Werbelinks / Affiliate-Links: Wenn Sie über diese Links einen Tarif berechnen oder abschließen, erhalten wir eine Vermittlungsprovision. Für Sie entstehen dadurch keinerlei Mehrkosten.</div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div><a onclick="openModal('modal-impressum')">Impressum</a><a onclick="openModal('modal-datenschutz')">Datenschutzerklärung</a></div>
+    <p class="disclaimer">Rechtlicher Hinweis: TierversicherungKI.de ist ein unverbindliches Informations- und Orientierungswerkzeug und stellt keine Versicherungsberatung oder -vermittlung im Sinne des § 34d GewO dar.</p>
+</footer>
+
+<div class="modal" id="modal-impressum"><div class="modal-content"><button class="close-modal" onclick="closeModal('modal-impressum')">&times;</button><h2>Impressum (§ 5 DDG)</h2><br><p><strong>Tomesch Digital</strong><br>Inhaber: Günter Tomesch<br>Alte Bahnhofstraße 57<br>64380 Roßdorf, Deutschland<br><br><strong>Kontakt:</strong><br>E-Mail: info@tomesch-digital.de<br><br><strong>USt-IdNr. gemäß § 27 a UStG:</strong> DE479494736</p></div></div>
+<div class="modal" id="modal-datenschutz"><div class="modal-content"><button class="close-modal" onclick="closeModal('modal-datenschutz')">&times;</button><h2>Datenschutzerklärung</h2><br><p><strong>1. Lokale Berechnung im Browser:</strong> Alle Angaben zu Ihrem Tier werden ausschließlich lokal in Ihrem Browser verarbeitet und nicht an unsere Server übertragen.<br><br><strong>2. Datenschutz (DSGVO):</strong> Verantwortlicher ist Günter Tomesch (Anschrift s. Impressum), E-Mail: info@tomesch-digital.de. Hosting über GitHub Pages (GitHub Inc., USA); dabei werden technische Verbindungsdaten zur Sicherheit verarbeitet (Art. 6 Abs. 1 lit. f DSGVO). Keine Tracking-Cookies.<br><br><strong>3. Affiliate-Links:</strong> Erst beim aktiven Klick auf einen mit * gekennzeichneten Partnerlink erfolgt eine Weiterleitung über das Partnernetzwerk (z. B. Awin).</p></div></div>
+<div class="modal" id="modal-sale"><div class="modal-content"><button class="close-modal" onclick="closeModal('modal-sale')">&times;</button><h2>Domain & Projekt anfragen</h2><br><p>Interesse an <strong>TierversicherungKI.de</strong> (Tomesch Digital)?<br>Kontakt: <strong>info@tomesch-digital.de</strong></p></div></div>
+<script>
+function updateSizes() {
+    const type = document.getElementById('petType').value;
+    const sizeSelect = document.getElementById('petSize');
+    if (type === 'dog') {
+        sizeSelect.innerHTML = '<option value="small">Kleiner Hund (bis 15 kg)</option><option value="medium" selected>Mittelgroßer Hund (15–30 kg)</option><option value="large">Großer Hund (über 30 kg)</option>';
+    } else {
+        sizeSelect.innerHTML = '<option value="indoor">Wohnungskatze</option><option value="outdoor" selected>Freigänger-Katze</option>';
+    }
+}
+
+function calculateTariff() {
+    const type = document.getElementById('petType').value;
+    const size = document.getElementById('petSize').value;
+    const age = document.getElementById('petAge').value;
+
+    let costRange = '', rateText = '', tipText = '', risks = [];
+
+    if (type === 'dog') {
+        if (size === 'small') {
+            costRange = '1.400 € – 2.900 €';
+            rateText = age === 'young' ? 'ab 12,90 € / Monat (OP)' : (age === 'adult' ? 'ab 15,90 € / Monat (OP)' : 'ab 24,50 € / Monat (OP)');
+            risks = [{ n: 'Zahn-OP / Extraktionen (FORL/Parodontitis)', c: '950 € – 1.800 €' }, { n: 'Patellaluxation (Knie-OP)', c: '1.600 € – 2.600 €' }, { n: 'Fremdkörper-Entfernung (Magen/Darm)', c: '1.500 € – 2.900 €' }];
+        } else if (size === 'medium') {
+            costRange = '1.900 € – 3.800 €';
+            rateText = age === 'young' ? 'ab 14,90 € / Monat (OP)' : (age === 'adult' ? 'ab 18,50 € / Monat (OP)' : 'ab 28,90 € / Monat (OP)');
+            risks = [{ n: 'Kreuzbandriss (TPLO-Operation)', c: '2.400 € – 3.800 €' }, { n: 'Tumor-Entfernung & Histologie', c: '1.200 € – 2.400 €' }, { n: 'Bandscheibenvorfall (inkl. MRT)', c: '2.800 € – 4.500 €' }];
+        } else {
+            costRange = '2.500 € – 4.900 €';
+            rateText = age === 'young' ? 'ab 17,90 € / Monat (OP)' : (age === 'adult' ? 'ab 21,90 € / Monat (OP)' : 'ab 34,90 € / Monat (OP)');
+            risks = [{ n: 'Magendrehung (Notfall-OP)', c: '2.800 € – 4.800 €' }, { n: 'Kreuzbandriss / Hüft-OP', c: '2.600 € – 4.200 €' }, { n: 'Gelenkspiegelung (ED/HD)', c: '1.500 € – 2.700 €' }];
+        }
+        tipText = age === 'senior' ? 'Empfehlung: Ab 6 Jahren auf Tarife ohne Wartezeit und mit mindestens 3-fachem GOT-Satz achten.' : 'Empfehlung: Jetzt im gesunden Alter sichern – Vollschutz (OP + ambulante Behandlungen) liegt bei ca. 35–55 €/Monat.';
+    } else {
+        if (size === 'indoor') {
+            costRange = '1.100 € – 2.400 €';
+            rateText = age === 'young' ? 'ab 9,90 € / Monat (OP)' : (age === 'adult' ? 'ab 11,90 € / Monat (OP)' : 'ab 17,90 € / Monat (OP)');
+            risks = [{ n: 'FORL-Zahn-OP (inkl. Dentalröntgen)', c: '900 € – 1.900 €' }, { n: 'Harnwegsverschluss / Blasenstein-OP', c: '1.300 € – 2.400 €' }, { n: 'Verschluckter Fremdkörper', c: '1.200 € – 2.200 €' }];
+        } else {
+            costRange = '1.500 € – 3.400 €';
+            rateText = age === 'young' ? 'ab 11,50 € / Monat (OP)' : (age === 'adult' ? 'ab 13,90 € / Monat (OP)' : 'ab 19,90 € / Monat (OP)');
+            risks = [{ n: 'Unfall / Knochenbruch-OP', c: '1.800 € – 3.400 €' }, { n: 'FORL-Zahn-OP (sehr häufig ab 4 Jahren)', c: '900 € – 1.900 €' }, { n: 'Bissverletzung / Abszess-OP im Notdienst', c: '650 € – 1.400 €' }];
+        }
+        tipText = 'Empfehlung: Bei Katzen unbedingt darauf achten, dass FORL-Zahnoperationen im Tarif ausdrücklich mitversichert sind.';
+    }
+
+    document.getElementById('op-cost').textContent = costRange;
+    document.getElementById('monthly-rate').textContent = rateText;
+    document.getElementById('tariff-tip').textContent = tipText;
+    document.getElementById('risk-list').innerHTML = risks.map(r => `<li><span>${r.n}</span><strong>${r.c}</strong></li>`).join('');
+
+    document.getElementById('result-section').style.display = 'block';
+    document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+</script>
+</body>
+</html>
